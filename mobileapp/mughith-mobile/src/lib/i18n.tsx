@@ -1,14 +1,10 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
   type ReactNode,
 } from 'react';
-import { I18nManager } from 'react-native';
 
 export type Lang = 'en' | 'ar';
 type Dict = Record<string, string>;
@@ -576,28 +572,12 @@ const I18nCtx = createContext<I18nValue>({
   isAr: false,
 });
 
-const STORAGE_KEY = 'mughith_lang';
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('en');
-
-  useEffect(() => {
-    (async () => {
-      const stored = await AsyncStorage.getItem(STORAGE_KEY);
-      if (stored === 'ar' || stored === 'en') setLangState(stored);
-    })();
-  }, []);
-
-  useEffect(() => {
-    const isRTL = lang === 'ar';
-    if (I18nManager.isRTL !== isRTL) {
-      I18nManager.allowRTL(isRTL);
-      I18nManager.forceRTL(isRTL);
-    }
-    AsyncStorage.setItem(STORAGE_KEY, lang);
-  }, [lang]);
-
-  const setLang = useCallback((l: Lang) => setLangState(l), []);
+  // Arabic removed: the app is locked to English. setLang is a no-op so any
+  // existing call sites keep compiling without changing the language.
+  const lang: Lang = 'en';
+  const setLang = useCallback((_l: Lang) => {}, []);
 
   const t = useCallback(
     (k: string): string => {

@@ -6,7 +6,7 @@ import { disconnectSockets } from '../lib/socket';
 import { colors } from '../lib/theme';
 
 export default function HeaderRight() {
-  const { lang, setLang, t } = useI18n();
+  const { t } = useI18n();
   const logout = useStore((s) => s.logout);
 
   const onSignOut = () => {
@@ -25,21 +25,6 @@ export default function HeaderRight() {
 
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8 }}>
-      <Pressable
-        onPress={() => setLang(lang === 'en' ? 'ar' : 'en')}
-        style={{
-          paddingHorizontal: 10,
-          paddingVertical: 5,
-          borderRadius: 999,
-          backgroundColor: colors.bgElev,
-          borderWidth: 1,
-          borderColor: colors.border,
-        }}
-      >
-        <Text style={{ color: colors.text, fontWeight: '700', fontSize: 11 }}>
-          {lang === 'en' ? 'AR' : 'EN'}
-        </Text>
-      </Pressable>
       <Pressable
         onPress={onSignOut}
         style={{

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 
 import { Button, Card, Field, Screen, Spacer, TextDim } from '../../components/UI';
@@ -11,7 +11,7 @@ import { colors } from '../../lib/theme';
 import type { RootStackParamList } from '../../navigation/RootNavigator';
 
 export default function LoginScreen() {
-  const { t, lang, setLang, isAr } = useI18n();
+  const { t, isAr } = useI18n();
   const nav = useNavigation<NavigationProp<RootStackParamList>>();
   const setSession = useStore((s) => s.setSession);
   const [email, setEmail] = useState('');
@@ -105,39 +105,6 @@ export default function LoginScreen() {
             />
           </Card>
 
-          <Spacer />
-          <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8 }}>
-            <Pressable
-              onPress={() => setLang('en')}
-              style={{
-                paddingHorizontal: 14,
-                paddingVertical: 6,
-                borderRadius: 999,
-                borderWidth: 1,
-                borderColor: lang === 'en' ? colors.primary : colors.border,
-                backgroundColor: lang === 'en' ? colors.primary + '22' : 'transparent',
-              }}
-            >
-              <Text style={{ color: lang === 'en' ? colors.primary : colors.textDim, fontWeight: '700' }}>
-                English
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={() => setLang('ar')}
-              style={{
-                paddingHorizontal: 14,
-                paddingVertical: 6,
-                borderRadius: 999,
-                borderWidth: 1,
-                borderColor: lang === 'ar' ? colors.primary : colors.border,
-                backgroundColor: lang === 'ar' ? colors.primary + '22' : 'transparent',
-              }}
-            >
-              <Text style={{ color: lang === 'ar' ? colors.primary : colors.textDim, fontWeight: '700' }}>
-                العربية
-              </Text>
-            </Pressable>
-          </View>
           <Spacer />
           <TextDim style={{ textAlign: 'center', fontSize: 11, paddingHorizontal: 12 }}>
             {t('login_legal')}

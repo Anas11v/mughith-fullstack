@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Alert, ScrollView, Switch, Text, View } from 'react-native';
 
 import { Avatar, Button, Card, Field, Pill, Screen, Spacer, TextDim } from '../../components/UI';
 import { useI18n } from '../../lib/i18n';
@@ -9,7 +9,7 @@ import { apiErrorMessage } from '../../lib/api';
 import { colors } from '../../lib/theme';
 
 export default function VolunteerProfile() {
-  const { t, isAr, lang, setLang } = useI18n();
+  const { t, isAr } = useI18n();
   const user = useStore((s) => s.user);
   const setUser = useStore((s) => s.setUser);
 
@@ -113,45 +113,6 @@ export default function VolunteerProfile() {
           <Button title={t('save')} onPress={onSave} loading={saving} />
         </Card>
 
-        <Card>
-          <TextDim style={{ fontSize: 11, fontWeight: '700', letterSpacing: 1, marginBottom: 8 }}>
-            {t('settings_lang').toUpperCase()}
-          </TextDim>
-          <View style={{ flexDirection: 'row', gap: 10 }}>
-            <Pressable
-              onPress={() => setLang('en')}
-              style={{
-                flex: 1,
-                paddingVertical: 10,
-                borderRadius: 10,
-                borderWidth: 1,
-                borderColor: lang === 'en' ? colors.primary : colors.border,
-                backgroundColor: lang === 'en' ? colors.primary + '22' : 'transparent',
-                alignItems: 'center',
-              }}
-            >
-              <Text style={{ color: lang === 'en' ? colors.primary : colors.textDim, fontWeight: '700' }}>
-                English
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={() => setLang('ar')}
-              style={{
-                flex: 1,
-                paddingVertical: 10,
-                borderRadius: 10,
-                borderWidth: 1,
-                borderColor: lang === 'ar' ? colors.primary : colors.border,
-                backgroundColor: lang === 'ar' ? colors.primary + '22' : 'transparent',
-                alignItems: 'center',
-              }}
-            >
-              <Text style={{ color: lang === 'ar' ? colors.primary : colors.textDim, fontWeight: '700' }}>
-                العربية
-              </Text>
-            </Pressable>
-          </View>
-        </Card>
         <Spacer />
       </ScrollView>
     </Screen>
