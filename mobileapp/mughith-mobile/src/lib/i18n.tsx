@@ -593,8 +593,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   );
 
   const num = useCallback(
-    (n: number | string) => (lang === 'ar' ? arDigits(n) : String(n)),
-    [lang],
+    (n: number | string) => String(n),
+    [],
   );
 
   const value = useMemo<I18nValue>(
@@ -604,8 +604,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       t,
       tpl: tplFn,
       num,
-      dir: lang === 'ar' ? 'rtl' : 'ltr',
-      isAr: lang === 'ar',
+      dir: 'ltr',
+      isAr: false,
     }),
     [lang, setLang, t, tplFn, num],
   );
